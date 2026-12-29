@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Hướng dẫn dùng một Hermes profile với nhiều Telegram sessions qua Topics, không cần multiplex nhiều profiles.">
+<title>1 profile Hermes, nhiều session Telegram qua Topics — The1ight</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#f9f3dd;--green1:#1e606e;--green2:#0a4254;--orange:#e9b40f;--navy:#0e2638;--danger:#b03a2e;--info:#1e606e;--ok:#196b3c;--code-bg:#0e2638}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--navy);font:400 16px/1.58 Montserrat,system-ui,-apple-system,sans-serif}code,pre,.kbd{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace}.container{max-width:900px;margin:auto;padding:24px}.grid-layout{display:block}.hero-block{background:linear-gradient(135deg,rgba(30,96,110,.09),rgba(233,180,15,.07));padding:26px 30px;border-radius:10px;margin:0 0 30px}.hero-top{display:flex;gap:18px;align-items:center}.hero-top svg{width:66px;height:66px;flex:0 0 auto}.overline{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--green1)}h1.hero{font-size:clamp(28px,3.6vw,44px);font-weight:700;line-height:1.15;margin:0 0 8px}.hero-meta{display:flex;gap:16px 22px;flex-wrap:wrap;font-size:13px;color:var(--green2);margin-top:14px}.hero-meta strong{color:var(--navy)}
+nav.rail{position:sticky;top:10px;z-index:30;background:var(--cream);border:1px solid rgba(30,96,110,.3);border-left:3px solid var(--green1);border-radius:8px;margin:0 0 24px;padding:0;font-size:14px;box-shadow:0 8px 20px rgba(14,38,56,.1);transition:transform .22s ease,opacity .22s ease}nav.rail.is-hidden{transform:translateY(-135%);opacity:0;pointer-events:none}.rail-toggle{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;cursor:pointer;padding:13px 16px;text-align:left;font:700 13px Montserrat, sans-serif;color:var(--green2);letter-spacing:.1em;text-transform:uppercase}.rail-toggle .count{margin-left:auto;color:var(--green1);font-size:12px;letter-spacing:0;text-transform:none}.rail-chev{width:9px;height:9px;flex:0 0 auto;margin-top:-3px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .2s}nav.rail.is-open .rail-chev{transform:rotate(-135deg);margin-top:3px}.rail-body{display:none;position:absolute;left:-3px;right:-1px;top:100%;background:var(--cream);border:1px solid rgba(30,96,110,.3);border-top:0;border-radius:0 0 8px 8px;padding:4px 16px 14px;max-height:min(62vh,460px);overflow-y:auto;box-shadow:0 14px 24px rgba(14,38,56,.14)}nav.rail.is-open .rail-body{display:block}.rail ol{list-style:none;padding:0;margin:0;counter-reset:item}.rail li{padding:7px 0;counter-increment:item;border-top:1px solid rgba(14,38,56,.08)}.rail li:first-child{border-top:0}.rail a{color:var(--navy);text-decoration:none;display:flex;gap:8px;align-items:baseline}.rail a:hover{color:#a97f06}.rail a:before{content:counter(item,decimal-leading-zero);color:var(--green1);font-weight:700;font-size:12px;min-width:24px}h2.section{scroll-margin-top:76px;font-size:25px;font-weight:700;color:var(--navy);border-bottom:2px solid var(--green1);padding-bottom:8px;margin:46px 0 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}h2.section .num{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:999px;background:var(--green1);color:var(--cream);font-size:15px;flex:0 0 auto}h2.section .ico{color:var(--green1);flex:0 0 auto}h3.sub{font-size:17.5px;color:var(--green2);margin:26px 0 8px;display:flex;align-items:center;gap:8px}p{margin:9px 0}ol.steps{padding-left:22px}ol.steps li{margin:8px 0}ul.dots{padding-left:22px}ul.dots li{margin:6px 0}.callout{padding:14px 18px;border-radius:6px;margin:14px 0;display:flex;gap:12px;align-items:flex-start}.callout .icon{flex:0 0 auto;margin-top:2px}.callout p{margin:0}.callout p+p{margin-top:8px}.callout.warn{background:rgba(176,58,46,.08);border-left:4px solid var(--danger)}.callout.warn .icon{color:var(--danger)}.callout.info{background:rgba(30,96,110,.08);border-left:4px solid var(--info)}.callout.info .icon{color:var(--info)}.callout.ok{background:rgba(25,107,60,.08);border-left:4px solid var(--ok)}.callout.ok .icon{color:var(--ok)}.callout.accent{background:rgba(233,180,15,.1);border-left:4px solid var(--orange)}.callout.accent .icon{color:#a97f06}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:14px 0}table.d6{border-collapse:collapse;width:100%;font-size:14px;margin:0}table.d6 th{background:var(--green1);color:var(--cream);text-align:left;padding:10px 12px;font-weight:700;overflow-wrap:anywhere}table.d6 td{padding:10px 12px;border-bottom:1px solid rgba(14,38,56,.14);vertical-align:top;overflow-wrap:anywhere}table.d6 tr:last-child td{border-bottom:0}table.d6 code,p code,li code{background:rgba(14,38,56,.08);padding:1px 6px;border-radius:4px;font-size:13px}.code-wrap{position:relative;margin:14px 0;display:flex;flex-direction:column}pre.code{background:var(--code-bg);color:var(--cream);padding:16px 18px;border-radius:8px;overflow-x:auto;font-size:13.5px;line-height:1.62;margin:0}pre.code .cmt{color:#7fa3ab}button.copy{order:-1;position:static;align-self:flex-end;margin:0 0 6px;background:rgba(14,38,56,.88);color:var(--cream);border:1px solid rgba(14,38,56,.14);border-radius:4px;padding:5px 10px;font:700 11px Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}button.copy:hover{background:var(--green2);border-color:var(--orange)}button.copy.copied{background:var(--ok);border-color:var(--ok)}.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.node{background:rgba(255,255,255,.55);border:1px solid rgba(30,96,110,.28);border-radius:8px;padding:13px}.node .k{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--green1)}.node .v{font-weight:700;font-size:14.5px;margin-top:3px}.node .d{font-size:12.5px;color:var(--green2);margin-top:4px}.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:4px}.badge.done{background:rgba(25,107,60,.15);color:var(--ok)}.badge.info{background:rgba(30,96,110,.15);color:var(--green2)}footer.doc-foot{font-size:12px;color:var(--green2);opacity:.9;margin-top:52px;padding-top:16px;border-top:1px solid rgba(14,38,56,.14)}a{color:var(--green1)}@media(max-width:640px){.container{padding:16px}.hero-block{padding:21px 18px}.hero-top{align-items:flex-start;gap:12px}.hero-top svg{width:50px;height:50px}.overline{font-size:10px;letter-spacing:.09em}h1.hero{font-size:30px}.flow{grid-template-columns:minmax(0,1fr)}pre.code{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;padding:14px}table.d6{font-size:13px}table.d6 th,table.d6 td{padding:8px 9px}}@media(max-width:360px){.hero-top{display:block}.hero-top svg{margin-bottom:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}nav.rail,nav.rail .rail-chev{transition:none}}@media print{nav.rail,button.copy{display:none}.container{max-width:none}}
+</style>
+</head>
+<body>
+<div class="container">
+<header class="hero-block">
+  <div class="hero-top">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="The1ight">
+      <defs><linearGradient id="bg" x1="64" y1="448" x2="448" y2="64" gradientUnits="userSpaceOnUse"><stop stop-color="#15333B"/><stop offset="1" stop-color="#214C54"/></linearGradient><linearGradient id="beam" x1="150" y1="390" x2="372" y2="110" gradientUnits="userSpaceOnUse"><stop stop-color="#EAB308"/><stop offset=".52" stop-color="#FFD94C"/><stop offset="1" stop-color="#FDF5DA"/></linearGradient></defs>
+      <rect width="512" height="512" rx="112" fill="url(#bg)"/><path d="M194 184 283 122h55v268h-73V211l-71 44v-71Z" fill="url(#beam)"/><path d="m360 100 11 30 30 11-30 11-11 30-11-30-30-11 30-11 11-30Z" fill="#FFF8D6"/><rect x="145" y="390" width="222" height="14" rx="7" fill="url(#beam)" opacity=".9"/>
+    </svg>
+    <div>
+      <div class="overline"><strong style="color:var(--green2)">The1ight</strong> · Mobile Agent · Hermes Agent · Hướng dẫn học viên</div>
+      <h1 class="hero">1 bot Telegram, <span style="color:var(--green1)">1 profile</span>, nhiều <span style="color:#a97f06">session</span></h1>
+    </div>
+  </div>
+  <div class="hero-meta"><span><strong>Kết quả:</strong> tách luồng chat mà không nhân bản profile</span><span><strong>Thời gian:</strong> 15–25 phút</span><span><strong>Yêu cầu trước:</strong> Hermes đã kết nối Telegram</span></div>
+</header>
+
+<nav class="rail" id="toc" aria-label="Mục lục">
+  <button class="rail-toggle" id="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-body"><span aria-hidden="true">☷</span> Mục lục <span class="count">9 mục</span><span class="rail-chev" aria-hidden="true"></span></button>
+  <div class="rail-body" id="toc-body"><ol>
+    <li><a href="#result">Kết quả</a></li><li><a href="#model">Hiểu đúng session và profile</a></li><li><a href="#choose">Chọn một profile hay nhiều profile?</a></li><li><a href="#setup">Mở nhiều session trong DM</a></li><li><a href="#group">Dùng forum topics trong group</a></li><li><a href="#workflow">Giao việc rồi tiếp tục việc khác</a></li><li><a href="#safety">Giới hạn cách ly và quyền truy cập</a></li><li><a href="#trouble">Kiểm tra và xử lý lỗi</a></li><li><a href="#checklist">Checklist</a></li>
+  </ol></div>
+</nav>
+
+<main>
+<section id="result">
+<h2 class="section"><span class="num">01</span> Kết quả cuối cùng</h2>
+<p>Chỉ giữ <b>một Hermes profile</b> và một Telegram bot, nhưng chia nhiều cuộc hội thoại thành các topic/session riêng. Cách này hợp khi mọi luồng vẫn cần cùng một trợ lý, cùng bộ công cụ và cùng quyền truy cập.</p>
+<div class="flow"><div class="node"><div class="k">Một bot</div><div class="v">Một kết nối Telegram</div><div class="d">Không phải quản nhiều token bot.</div></div><div class="node"><div class="k">Một profile</div><div class="v">Một bộ cấu hình</div><div class="d">SOUL, model, tools và skills dùng chung.</div></div><div class="node"><div class="k">Nhiều topics</div><div class="v">Mỗi topic một session</div><div class="d">Lịch sử hội thoại và context riêng.</div></div><div class="node"><div class="k">Một gateway</div><div class="v">Ít routing hơn</div><div class="d">Không cần multiplex profile routes.</div></div></div>
+<div class="callout ok"><span class="icon" aria-hidden="true">✓</span><p><b>Đây là cách tối giản hơn bài “1 bot Telegram, nhiều profile Hermes theo từng topic”.</b> Bài cũ dùng profile để tách vai; bài này giữ một vai và dùng topic để tách các phiên làm việc.</p></div>
+<h3 class="sub">Vì sao cần mở nhiều session?</h3>
+<p>Nói ngắn gọn: nếu mục tiêu là <b>tách context để làm việc ở nhiều luồng</b>, topic có thể đóng vai trò như một session Telegram mới — không cần tạo thêm profile. Ví dụ anh/chị đang chat ở một topic để Hermes xử lý việc dài, nhưng trong lúc đó lại muốn hỏi một câu khác hoặc bắt đầu một luồng việc mới. Thay vì nhét việc mới vào cùng lịch sử chat, mở một topic/session khác trong cùng bot: mỗi topic giữ context hội thoại riêng, nên việc mới không bị lẫn với việc cũ.</p>
+<div class="callout info"><span class="icon" aria-hidden="true">i</span><p><b>Topic giúp tách phiên, không tạo thêm worker.</b> Nếu turn hiện tại đang chạy lâu, gửi tác vụ dài bằng <code>/bg</code> để nó chạy nền và trả quyền điều khiển; sau đó chuyển topic để tiếp tục chat. Topic đơn lẻ không bảo đảm có thêm năng lực xử lý song song.</p></div>
+</section>
+
+<section id="model">
+<h2 class="section"><span class="num">02</span> Hiểu đúng: session khác profile thế nào?</h2>
+<div class="tw"><table class="d6"><thead><tr><th>Thứ được tách</th><th>Một profile, nhiều sessions</th><th>Nhiều profiles</th></tr></thead><tbody>
+<tr><td>Hội thoại / context của topic</td><td>Mỗi topic có session riêng.</td><td>Mỗi profile cũng có session riêng.</td></tr>
+<tr><td>Vai trò, SOUL, cấu hình</td><td><b>Dùng chung</b> một bộ.</td><td>Mỗi profile có thể có bộ riêng.</td></tr>
+<tr><td>Tools, skills, quyền</td><td><b>Dùng chung</b>; topic không phải ACL.</td><td>Có thể cấu hình khác nhau theo profile.</td></tr>
+<tr><td>OAuth / provider</td><td>Một profile quản một bộ auth.</td><td>Mỗi profile có thể cần auth riêng.</td></tr>
+<tr><td>Mục đích chính</td><td>Tách việc, giữ context gọn.</td><td>Tách vai, cấu hình hoặc ranh giới truy cập.</td></tr>
+</tbody></table></div>
+<div class="callout info"><span class="icon" aria-hidden="true">i</span><p><b>Session isolation không phải memory/security isolation.</b> Topic giữ lịch sử và context hội thoại riêng; mọi topic vẫn chạy cùng profile và cùng quyền. Ghi nhớ bền vững hoặc file trong profile có thể được các session khác dùng chung.</p></div>
+</section>
+
+<section id="choose">
+<h2 class="section"><span class="num">03</span> Khi nào dùng một profile, khi nào dùng nhiều?</h2>
+<div class="tw"><table class="d6"><thead><tr><th>Chọn một profile + nhiều sessions</th><th>Chọn nhiều profiles như bài trước</th></tr></thead><tbody>
+<tr><td>Các luồng đều do cùng một trợ lý xử lý; chỉ cần tách lịch sử và việc đang làm.</td><td>Cần vai trò khác hẳn nhau: researcher, writer, ops.</td></tr>
+<tr><td>Muốn giảm setup và không muốn nhiều bản config/provider auth.</td><td>Cần tool, model, skill hoặc hướng dẫn riêng cho từng vai.</td></tr>
+<tr><td>Thông tin giữa các topic không cần cách ly bảo mật.</td><td>Cần hạn chế quyền hoặc giữ dữ liệu/vai trò tách biệt rõ.</td></tr>
+</tbody></table></div>
+<p><b>Quy tắc nhớ nhanh:</b> nếu chỉ khác “đang làm việc gì”, tạo topic/session. Nếu khác “trợ lý được phép làm gì” hoặc “nó phải là ai”, cân nhắc profile riêng.</p>
+</section>
+
+<section id="setup">
+<h2 class="section"><span class="num">04</span> Mở nhiều session riêng trong DM</h2>
+<h3 class="sub">A. Bật Threaded Mode cho bot</h3>
+<ol class="steps">
+<li>Trong @BotFather, mở bot của anh/chị → <b>Bot Settings → Threads Settings</b>.</li><li>Bật <b>Threaded Mode</b> và giữ quyền cho người dùng tạo topics. Nếu Telegram đổi tên/vị trí menu, đối chiếu hướng dẫn ngay trong BotFather trước khi làm tiếp.</li>
+<li>Đảm bảo tài khoản Telegram của anh/chị được Hermes cho phép dùng bot.</li>
+</ol>
+<div class="callout warn"><span class="icon" aria-hidden="true">!</span><p>DM Topics khác forum topics của group. BotFather Threaded Mode là điều kiện cho session topics trong DM; không cần bật “Topics” trong cài đặt group để dùng DM.</p></div>
+<h3 class="sub">B. Bật multi-session mode trong Hermes</h3>
+<div class="code-wrap"><button class="copy" type="button">Copy</button><pre class="code"><code>/topic</code></pre></div>
+<p>Gửi lệnh trong <b>root DM</b> với bot. Hermes kiểm tra khả năng Threaded Mode của bot rồi bật chế độ nhiều session cho DM đó. Nếu cần xem hướng dẫn tại chỗ, gửi <code>/topic help</code>.</p>
+<h3 class="sub">C. Tạo session mới</h3>
+<ol class="steps"><li>Trong DM với bot, chạm <b>All Messages</b> ở đầu màn hình.</li><li>Gửi một tin nhắn bất kỳ. Telegram tạo topic mới cho tin đó.</li><li>Hermes trả lời và binding session được lưu cho topic đó; tiếp tục nói chuyện bên trong.</li><li>Lặp lại để mở thêm session. Mỗi topic giữ lịch sử hội thoại riêng.</li></ol>
+<div class="callout accent"><span class="icon" aria-hidden="true">→</span><p>Root DM là <b>system-only lobby</b> cho mode này. Hãy gửi tin trong topic. Một số client có thể đưa tin từ root về topic gần nhất theo cơ chế lobby recovery; để tránh gửi nhầm phiên, đừng dùng root cho câu hỏi thường.</p></div>
+<h3 class="sub">Lệnh hữu ích</h3>
+<div class="tw"><table class="d6"><thead><tr><th>Lệnh</th><th>Dùng ở đâu</th><th>Tác dụng</th></tr></thead><tbody>
+<tr><td><code>/topic</code></td><td>Root DM</td><td>Bật topic mode; nếu đã bật, hiện các session chưa gắn topic.</td></tr><tr><td><code>/topic &lt;session-id&gt;</code></td><td>Trong topic</td><td>Gắn session đã có vào topic hiện tại, nếu cần khôi phục luồng cũ.</td></tr><tr><td><code>/topic help</code></td><td>Bất kỳ topic/DM</td><td>Xem cách dùng.</td></tr><tr><td><code>/new</code></td><td>Trong topic</td><td>Tạo session mới cho topic hiện tại; các topic khác không đổi.</td></tr><tr><td><code>/topic off</code></td><td>Root DM</td><td>Tắt mode và xoá bindings session của DM; không xoá topic Telegram.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="group">
+<h2 class="section"><span class="num">05</span> Nếu muốn làm trong supergroup</h2>
+<p>Trong supergroup đã bật Forum Topics, mỗi <code>thread_id</code> là một luồng hội thoại/session. Để dùng <b>một profile</b>, cho các topics của group cùng đi vào một profile thay vì gán từng topic sang các profile khác nhau.</p>
+<h3 class="sub">Supergroup khác channel thế nào?</h3>
+<div class="tw"><table class="d6"><thead><tr><th></th><th>Supergroup có Topics</th><th>Channel thông thường</th></tr></thead><tbody>
+<tr><td>Mục đích</td><td>Phòng trò chuyện/cộng tác; thành viên có thể nhắn theo quyền của group.</td><td>Chủ yếu để admin phát thông báo một chiều cho subscriber.</td></tr>
+<tr><td>Topics</td><td>Bật Forum Topics để chia thảo luận thành các topic, mỗi topic có lịch sử riêng.</td><td>Không có forum topics cho subscriber chat qua lại trong channel.</td></tr>
+<tr><td>Session / ai thấy?</td><td>Nội dung topic được thành viên có quyền vào group nhìn thấy; mặc định các tin trong thread dùng chung session, không phải DM riêng từng người.</td><td>Bài viết là một chiều; nếu bật bình luận, thread nằm trong Discussion Group liên kết.</td></tr>
+<tr><td>Trả lời bài viết</td><td>Diễn ra ngay trong group/topic.</td><td>Có thể nối Discussion Group; comment sẽ hiện thành thread và cũng được chuyển vào group thảo luận đó.</td></tr>
+<tr><td>Hợp với việc này?</td><td><b>Có</b> — dùng làm inbox hai chiều, nhiều luồng cron và session.</td><td>Chỉ hợp nếu chủ yếu muốn phát cron một chiều; muốn thảo luận thì phải đi qua Discussion Group.</td></tr>
+</tbody></table></div>
+<div class="callout info"><span class="icon" aria-hidden="true">i</span><p>Vì vậy “thêm topics vào channel” không phải lựa chọn cho luồng chat hai chiều. Nếu muốn đọc cron trong channel và thảo luận, channel có thể nối một Discussion Group; bot sẽ tương tác trong group được liên kết, không biến channel thành forum.</p></div>
+<h3 class="sub">Vì sao cần admin — và admin nào?</h3>
+<ul class="dots"><li><b>Người quản trị group:</b> nếu tự tạo group mới thì người tạo là owner. Với group có sẵn, bật Forum Topics cần owner rights — admin thông thường có thể chưa đủ. Tạo/sửa/xoá topic cần quyền <code>Manage Topics</code> (hoặc quyền topic tương đương do owner cấp).</li><li><b>Bot không cần admin chỉ để gửi câu trả lời:</b> bot có thể trả lời những command/reply mà Telegram chuyển tới nó. Muốn bot nhận tin thường không mention thì phải tắt Privacy Mode và remove/re-add bot, hoặc promote bot làm admin.</li><li><b>Bot cần quyền cao hơn khi:</b> muốn tự tạo/đổi tên/đóng/mở topic; Telegram yêu cầu bot là admin có <code>Manage Topics</code> cho các thao tác tạo/quản lý qua Bot API.</li><li><b>Topic management là quyền riêng:</b> chỉ cấp <code>Manage Topics</code> cho bot nếu muốn nó tự quản lý topics. Nếu người dùng tự tạo topics trong Telegram và bot chỉ trả lời, đừng cấp quyền này theo thói quen.</li></ul>
+<div class="callout warn"><span class="icon" aria-hidden="true">!</span><p>Tách bạch hai việc: quyền admin giúp Telegram cho phép đổi group/topics hoặc nhận tin; Hermes vẫn có allowlist và mention/free-response gate riêng. Cấp quyền Telegram không tự bật quyền trả lời trong Hermes.</p></div>
+<div class="callout ok"><span class="icon" aria-hidden="true">✓</span><p>Nếu đây là setup mới chỉ có một profile: không cần bật <code>gateway.multiplex_profiles</code> hoặc khai báo <code>profile_routes</code> chỉ để tách context theo topic. Nếu multiplex đang phục vụ group khác, <b>đừng tắt nó toàn cục</b>; chỉ sửa routes của group này để mọi topic cùng trỏ về một profile. Không cần xóa các profile khác.</p></div>
+<ol class="steps"><li>Group phải là supergroup và bật Topics.</li><li>Thêm bot vào group. Để bot nhận tin thường, tắt Group Privacy rồi remove/re-add bot, hoặc cấp bot làm admin; Hermes vẫn cần allowlist/trigger phù hợp.</li><li>Tạo topic theo các workstream thực sự cần theo dõi.</li><li>Nếu có per-topic profile routes hiện hữu cho group này, gỡ hoặc đổi chúng để không chuyển các topics sang profile khác; giữ nguyên routes của các group khác.</li><li>Test từng topic bằng một tin mới và xác nhận bot trả lời đúng thread.</li></ol>
+</section>
+
+<section id="workflow">
+<h2 class="section"><span class="num">06</span> Giao việc rồi quay lại làm việc khác</h2>
+<p>Một topic giữ bối cảnh của một việc. Khi muốn giao một tác vụ chạy nền, dùng <code>/bg</code> ở topic đó; sau khi lệnh trả quyền điều khiển, chuyển sang topic khác để tiếp tục. Kết quả của background task quay lại topic đã khởi chạy.</p>
+<div class="code-wrap"><button class="copy" type="button">Copy</button><pre class="code"><code>/bg Tìm tài liệu chính thức về X, so sánh ba phương án và trả về bản tóm tắt có nguồn trong topic này.</code></pre></div>
+<div class="flow"><div class="node"><div class="k">Topic A</div><div class="v">Giao task bằng /bg</div><div class="d">Mô tả đầu ra và nguồn cần dùng.</div></div><div class="node"><div class="k">Hermes</div><div class="v">Chạy nền</div><div class="d">Turn hiện tại trả quyền điều khiển.</div></div><div class="node"><div class="k">Topic B</div><div class="v">Làm việc khác</div><div class="d">Session khác, không trộn lịch sử chat.</div></div><div class="node"><div class="k">Topic A</div><div class="v">Nhận kết quả</div><div class="d">Quay lại nơi giao việc để review.</div></div></div>
+<div class="callout info"><span class="icon" aria-hidden="true">i</span><p><code>/bg</code> làm task chạy nền; Topics giữ session riêng. Đừng dùng topic mới như một worker mới — topic không tự spawn agent khác.</p></div>
+</section>
+
+<section id="safety">
+<h2 class="section"><span class="num">07</span> Giới hạn cách ly và quyền truy cập</h2>
+<ul class="dots"><li>Mọi topic trong cùng profile có chung toolset và quyền hành động của profile đó.</li><li>Topic riêng không ngăn Hermes dùng dữ liệu bền vững hoặc file được lưu ở phạm vi profile.</li><li>Trong group, thành viên có thể đọc topics theo quyền Telegram của group; bot admin cũng không làm topic thành riêng tư.</li><li>Không đưa bot vào group có người ngoài nếu bot có quyền đọc dữ liệu nhạy cảm.</li></ul>
+<div class="callout warn"><span class="icon" aria-hidden="true">!</span><p>Nếu cần hai trợ lý có quyền khác nhau hoặc dữ liệu cần cách ly, dùng profiles/bots/groups riêng theo đúng ranh giới bảo mật. Đừng cố đạt isolation bằng cách chỉ đặt tên topic.</p></div>
+</section>
+
+<section id="trouble">
+<h2 class="section"><span class="num">08</span> Kiểm tra và xử lý lỗi</h2>
+<div class="tw"><table class="d6"><thead><tr><th>Triệu chứng</th><th>Kiểm tra trước</th><th>Hướng xử lý</th></tr></thead><tbody>
+<tr><td><code>/topic</code> không có tác dụng</td><td>Hermes version và lệnh <code>/topic help</code>.</td><td>Nâng lên phiên bản có Telegram DM topic sessions; xem <code>hermes --help</code> và release docs.</td></tr>
+<tr><td>Hermes báo bot chưa hỗ trợ Topics</td><td>BotFather → Threads Settings.</td><td>Bật Threaded Mode và quyền user-created topics rồi chạy lại <code>/topic</code>.</td></tr>
+<tr><td>Không thấy mục All Messages/new topic</td><td>Threaded Mode và client Telegram.</td><td>Kiểm tra BotFather setting; thử Telegram mobile/Desktop mới nhất.</td></tr>
+<tr><td>Bot thấy tin / lệnh nhưng im với tin thường trong group</td><td>Bot privacy mode, quyền admin, Hermes allowlist/mention gate.</td><td>Cho phép bot nhận tin thường theo chính sách an toàn rồi test topic cụ thể.</td></tr>
+<tr><td>Bot trả lời ở root thay vì topic</td><td>Tin có tới đúng thread không; topic còn tồn tại không.</td><td>Gửi lại trong đúng topic; nếu topic bị xoá, tạo lại topic và thử lại.</td></tr>
+<tr><td>Hai topics biết cùng một chi tiết đã lưu</td><td>Đó có thể là profile-level memory/file, không phải lịch sử chat.</td><td>Topics không bảo đảm memory isolation; dùng profile riêng nếu cần ranh giới thật.</td></tr>
+</tbody></table></div>
+<div class="callout accent"><span class="icon" aria-hidden="true">→</span><p>Kiểm tra nhanh: gửi một thông tin chỉ trong Topic A, rồi hỏi lại ở Topic B. B không nên thấy thông tin chỉ có trong lịch sử chat A. Đừng dùng thử nghiệm này để đánh giá privacy của file/profile memory.</p></div>
+</section>
+
+<section id="checklist">
+<h2 class="section"><span class="num">09</span> Checklist hoàn tất</h2>
+<div class="tw"><table class="d6"><thead><tr><th>#</th><th>Hạng mục</th><th>Đã kiểm?</th></tr></thead><tbody>
+<tr><td>1</td><td>Giữ một Hermes profile và một bot/token.</td><td>□</td></tr><tr><td>2</td><td>Đã bật Threaded Mode nếu dùng DM Topics.</td><td>□</td></tr><tr><td>3</td><td>Đã gửi <code>/topic</code> ở root DM và thấy xác nhận mode.</td><td>□</td></tr><tr><td>4</td><td>Đã tạo ít nhất hai topics và bot trả lời trong đúng topic.</td><td>□</td></tr><tr><td>5</td><td>Đã thử <code>/new</code> trong một topic mà không reset topic khác.</td><td>□</td></tr><tr><td>6</td><td>Đã hiểu tools/config dùng chung, topic không phải security boundary.</td><td>□</td></tr><tr><td>7</td><td>Nếu cần chạy nền, đã thử <code>/bg</code> và nhận kết quả trong topic gốc.</td><td>□</td></tr>
+</tbody></table></div>
+<p><b>Muốn chuyển ngược sang nhiều vai?</b> Quay lại bài <a href="https://qnn5342.github.io/mobile-agent-guides/huong-dan-1-bot-nhieu-profile-theo-topic.html">1 bot Telegram, nhiều profile Hermes theo từng topic</a> — nhưng chỉ bật multiplex khi thật sự cần khác biệt về vai, cấu hình hoặc quyền.</p>
+</section>
+
+<section id="sources">
+<h2 class="section"><span class="num">↗</span> Tài liệu tham khảo</h2>
+<ul class="dots"><li><a href="https://hermesagent.com/docs/user-guide/messaging/telegram">Hermes docs — Telegram integration, topic mode, forum topics and group privacy</a></li><li><a href="https://core.telegram.org/api/channel">Telegram Core — supergroups and forums</a></li><li><a href="https://core.telegram.org/api/forum">Telegram Core — forum topics and management rights</a></li><li><a href="https://core.telegram.org/api/discussion">Telegram Core — channel discussion groups and comments</a></li><li><a href="https://core.telegram.org/bots/api#createforumtopic">Telegram Bot API — creating forum topics and required bot admin rights</a></li><li><a href="https://qnn5342.github.io/mobile-agent-guides/huong-dan-1-bot-nhieu-profile-theo-topic.html">Bài trước — một bot, nhiều profiles</a></li></ul>
+<p><small>Lệnh, menu và quyền Telegram có thể đổi theo phiên bản. Khi giao diện trên máy khác với bài này, kiểm tra docs chính thức và kết quả <code>/topic help</code> của phiên bản đang chạy.</small></p>
+</section>
+</main>
+<footer class="doc-foot">The1ight · Mobile Agent · Hướng dẫn học viên — Một bot Telegram, một profile Hermes, nhiều session qua Topics.</footer>
+</div>
+<script>
+const toc=document.getElementById('toc');
+const toggle=document.getElementById('toc-toggle');
+toggle.addEventListener('click',()=>{const open=toc.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));});
+toc.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{toc.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){toc.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});
+document.addEventListener('click',e=>{if(!toc.contains(e.target)){toc.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});
+document.querySelectorAll('button.copy').forEach(button=>button.addEventListener('click',async()=>{const code=button.nextElementSibling.querySelector('code');try{await navigator.clipboard.writeText(code.textContent);button.textContent='Đã copy';button.classList.add('copied');setTimeout(()=>{button.textContent='Copy';button.classList.remove('copied');},1500);}catch{button.textContent='Không copy được';setTimeout(()=>button.textContent='Copy',1600);}}));
+</script>
+</body>
+</html>
